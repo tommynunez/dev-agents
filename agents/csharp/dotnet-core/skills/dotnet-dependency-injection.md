@@ -8,11 +8,11 @@
 
 ## Service Lifetimes
 
-| Lifetime | Created | Disposed | Use for |
-|---|---|---|---|
-| `Singleton` | First request or startup | App shutdown | Stateless services, caches, config wrappers, HttpClient factories |
-| `Scoped` | Per HTTP request (or scope) | End of request | DbContext, unit of work, per-request state |
-| `Transient` | Every resolution | End of scope | Lightweight, stateless, cheap to instantiate |
+| Lifetime    | Created                     | Disposed       | Use for                                                           |
+| ----------- | --------------------------- | -------------- | ----------------------------------------------------------------- |
+| `Singleton` | First request or startup    | App shutdown   | Stateless services, caches, config wrappers, HttpClient factories |
+| `Scoped`    | Per HTTP request (or scope) | End of request | DbContext, unit of work, per-request state                        |
+| `Transient` | Every resolution            | End of scope   | Lightweight, stateless, cheap to instantiate                      |
 
 ### Captive Dependency (Critical Anti-Pattern)
 
@@ -178,14 +178,15 @@ if (builder.Environment.IsDevelopment())
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Injecting `Scoped` into `Singleton` | Critical | Use `IServiceScopeFactory` |
-| Using service locator (`sp.GetService`) in application code | Suggestion | Inject via constructor |
-| Registering `DbContext` as `Singleton` | Critical | Use default `Scoped` lifetime |
-| Not calling `ValidateScopes` in development | Suggestion | Enable in dev `UseDefaultServiceProvider` |
-| Registering the same service twice with different lifetimes | Critical | Audit registrations; later registration wins |
-| Resolving services in `ConfigureServices` before the container is built | Critical | Use factory delegates or `IStartupFilter` |
+| Pitfall                                                                 | Severity   | Fix                                          |
+| ----------------------------------------------------------------------- | ---------- | -------------------------------------------- |
+| Injecting `Scoped` into `Singleton`                                     | Critical   | Use `IServiceScopeFactory`                   |
+| Using service locator (`sp.GetService`) in application code             | Suggestion | Inject via constructor                       |
+| Registering `DbContext` as `Singleton`                                  | Critical   | Use default `Scoped` lifetime                |
+| Not calling `ValidateScopes` in development                             | Suggestion | Enable in dev `UseDefaultServiceProvider`    |
+| Registering the same service twice with different lifetimes             | Critical   | Audit registrations; later registration wins |
+| Resolving services in `ConfigureServices` before the container is built | Critical   | Use factory delegates or `IStartupFilter`    |
+
 # Skill: .NET Core Dependency Injection
 
 <!-- Metadata -->
@@ -196,11 +197,11 @@ if (builder.Environment.IsDevelopment())
 
 ## Service Lifetimes
 
-| Lifetime | Created | Disposed | Use for |
-|---|---|---|---|
-| `Singleton` | First request or startup | App shutdown | Stateless services, caches, config wrappers, HttpClient factories |
-| `Scoped` | Per HTTP request (or scope) | End of request | DbContext, unit of work, per-request state |
-| `Transient` | Every resolution | End of scope | Lightweight, stateless, cheap to instantiate |
+| Lifetime    | Created                     | Disposed       | Use for                                                           |
+| ----------- | --------------------------- | -------------- | ----------------------------------------------------------------- |
+| `Singleton` | First request or startup    | App shutdown   | Stateless services, caches, config wrappers, HttpClient factories |
+| `Scoped`    | Per HTTP request (or scope) | End of request | DbContext, unit of work, per-request state                        |
+| `Transient` | Every resolution            | End of scope   | Lightweight, stateless, cheap to instantiate                      |
 
 ### Captive Dependency (Critical Anti-Pattern)
 
@@ -366,11 +367,11 @@ if (builder.Environment.IsDevelopment())
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Injecting `Scoped` into `Singleton` | Critical | Use `IServiceScopeFactory` |
-| Using service locator (`sp.GetService`) in application code | Suggestion | Inject via constructor |
-| Registering `DbContext` as `Singleton` | Critical | Use default `Scoped` lifetime |
-| Not calling `ValidateScopes` in development | Suggestion | Enable in dev `UseDefaultServiceProvider` |
-| Registering the same service twice with different lifetimes | Critical | Audit registrations; later registration wins |
-| Resolving services in `ConfigureServices` before the container is built | Critical | Use factory delegates or `IStartupFilter` |
+| Pitfall                                                                 | Severity   | Fix                                          |
+| ----------------------------------------------------------------------- | ---------- | -------------------------------------------- |
+| Injecting `Scoped` into `Singleton`                                     | Critical   | Use `IServiceScopeFactory`                   |
+| Using service locator (`sp.GetService`) in application code             | Suggestion | Inject via constructor                       |
+| Registering `DbContext` as `Singleton`                                  | Critical   | Use default `Scoped` lifetime                |
+| Not calling `ValidateScopes` in development                             | Suggestion | Enable in dev `UseDefaultServiceProvider`    |
+| Registering the same service twice with different lifetimes             | Critical   | Audit registrations; later registration wins |
+| Resolving services in `ConfigureServices` before the container is built | Critical   | Use factory delegates or `IStartupFilter`    |

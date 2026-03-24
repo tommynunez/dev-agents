@@ -61,7 +61,7 @@ if (status === ORDER_STATUS_SHIPPED) { ... }
 
 ## Comments and Documentation
 
-- Write comments to explain *why*, not *what* — the code already shows what
+- Write comments to explain _why_, not _what_ — the code already shows what
 - Delete commented-out code — version control exists for a reason
 - TODO comments must include a description of what needs doing and ideally a reference (ticket, issue)
 - Do not write comments that restate the code in plain English

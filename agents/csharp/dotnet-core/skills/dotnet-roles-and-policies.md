@@ -254,29 +254,29 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 ## Roles vs Policies — When to Use Each
 
-| Scenario | Use |
-|---|---|
-| Simple "must be an Admin" check | Role (`RequireRole`) |
-| Multiple roles with OR logic | Role (`RequireRole("Admin", "Manager")`) |
-| Claim-based check (e.g. `email_verified`) | Policy with `RequireClaim` |
-| Business logic (e.g. user owns the resource) | Custom requirement + handler |
-| Combined role + claim check | Policy combining both |
+| Scenario                                        | Use                                       |
+| ----------------------------------------------- | ----------------------------------------- |
+| Simple "must be an Admin" check                 | Role (`RequireRole`)                      |
+| Multiple roles with OR logic                    | Role (`RequireRole("Admin", "Manager")`)  |
+| Claim-based check (e.g. `email_verified`)       | Policy with `RequireClaim`                |
+| Business logic (e.g. user owns the resource)    | Custom requirement + handler              |
+| Combined role + claim check                     | Policy combining both                     |
 | Fine-grained permissions (e.g. `orders:delete`) | Policy with claim check or custom handler |
-| Reused across many endpoints | Named policy defined at startup |
+| Reused across many endpoints                    | Named policy defined at startup           |
 
 ---
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Hard-coding role strings in multiple places | Suggestion | Define role names as constants in a static class |
-| Using `[Authorize(Roles = "...")]` everywhere instead of named policies | Suggestion | Define policies at startup; apply by name |
-| Calling `context.Fail()` in a handler when requirement is not met | Suggestion | Only call `Succeed` or do nothing — `Fail` prevents other handlers from succeeding |
-| Missing `app.UseAuthentication()` before `app.UseAuthorization()` | Critical | Middleware order is mandatory |
-| Injecting `IHttpContextAccessor` into a Singleton with a Scoped `ClaimsPrincipal` | Critical | Inject `IHttpContextAccessor` as Singleton and access `.HttpContext` at call time |
-| Not registering custom `IAuthorizationHandler` in DI | Critical | Register all handlers with `AddScoped<IAuthorizationHandler, YourHandler>()` |
-| Forgetting `RequireAuthorization()` on a route group | Critical | Apply at the group level in `Program.cs` as a default; use `AllowAnonymous` to opt out |
+| Pitfall                                                                           | Severity   | Fix                                                                                    |
+| --------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
+| Hard-coding role strings in multiple places                                       | Suggestion | Define role names as constants in a static class                                       |
+| Using `[Authorize(Roles = "...")]` everywhere instead of named policies           | Suggestion | Define policies at startup; apply by name                                              |
+| Calling `context.Fail()` in a handler when requirement is not met                 | Suggestion | Only call `Succeed` or do nothing — `Fail` prevents other handlers from succeeding     |
+| Missing `app.UseAuthentication()` before `app.UseAuthorization()`                 | Critical   | Middleware order is mandatory                                                          |
+| Injecting `IHttpContextAccessor` into a Singleton with a Scoped `ClaimsPrincipal` | Critical   | Inject `IHttpContextAccessor` as Singleton and access `.HttpContext` at call time      |
+| Not registering custom `IAuthorizationHandler` in DI                              | Critical   | Register all handlers with `AddScoped<IAuthorizationHandler, YourHandler>()`           |
+| Forgetting `RequireAuthorization()` on a route group                              | Critical   | Apply at the group level in `Program.cs` as a default; use `AllowAnonymous` to opt out |
 
 ---
 

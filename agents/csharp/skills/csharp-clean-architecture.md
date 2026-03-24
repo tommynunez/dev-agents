@@ -67,6 +67,7 @@ Enforce the dependency rule via project references — Infrastructure cannot be 
 The core of the system. No framework dependencies, no NuGet packages beyond utilities like `FluentValidation` or `MediatR` contracts. Should compile and be testable with zero infrastructure.
 
 **Contains:**
+
 - Entities and aggregate roots
 - Value objects
 - Domain events
@@ -124,6 +125,7 @@ public class Order
 ```
 
 **Does NOT contain:**
+
 - `DbContext` or any EF Core types
 - `HttpClient` or any HTTP concerns
 - `ILogger` (domain logic does not log)
@@ -135,6 +137,7 @@ public class Order
 Orchestrates use cases by coordinating Domain objects and calling interfaces defined in Domain. Knows about the Domain but not about Infrastructure.
 
 **Contains:**
+
 - Commands and queries (CQRS handlers via MediatR or plain classes)
 - DTOs and response models
 - Application service interfaces (e.g. `IEmailSender`, `ICurrentUserService`)
@@ -175,6 +178,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
 ```
 
 **Does NOT contain:**
+
 - EF Core queries or `DbContext`
 - `HttpClient` calls
 - Controller or endpoint logic
@@ -185,6 +189,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, Guid>
 Implements the interfaces defined in Domain and Application. All I/O — database, email, file system, external HTTP APIs — lives here.
 
 **Contains:**
+
 - EF Core `DbContext` and entity configurations
 - Repository implementations
 - External API clients (`HttpClient` wrappers)
@@ -211,6 +216,7 @@ public class OrderRepository : IOrderRepository
 ```
 
 **Does NOT contain:**
+
 - Business rules or domain logic
 - Use case orchestration
 - Direct references to presentation concerns
@@ -220,6 +226,7 @@ public class OrderRepository : IOrderRepository
 The entry point. Translates HTTP requests into Application commands/queries and HTTP responses from the results. As thin as possible — no business logic.
 
 **Contains:**
+
 - Minimal API endpoint definitions or MVC controllers
 - Request/response models specific to the HTTP contract
 - Middleware and filters
@@ -383,40 +390,40 @@ public class SendConfirmationEmailOnOrderConfirmed
 
 ## What Belongs Where — Quick Reference
 
-| Thing | Layer |
-|---|---|
-| Entity, value object, aggregate root | Domain |
-| Domain exception | Domain |
-| Repository interface | Domain |
-| Application service interface (`IEmailSender`) | Application |
-| Command / query / handler | Application |
-| DTO / response model | Application |
-| FluentValidation validator for a command | Application |
-| AutoMapper profile | Application |
-| MediatR pipeline behaviour | Application |
-| `DbContext` and EF Core configuration | Infrastructure |
-| Repository implementation | Infrastructure |
-| External HTTP API client | Infrastructure |
-| Email / SMS sender implementation | Infrastructure |
-| Minimal API endpoint / controller | Presentation |
-| Middleware, filters | Presentation |
-| `Program.cs` — DI composition root | Presentation |
+| Thing                                          | Layer          |
+| ---------------------------------------------- | -------------- |
+| Entity, value object, aggregate root           | Domain         |
+| Domain exception                               | Domain         |
+| Repository interface                           | Domain         |
+| Application service interface (`IEmailSender`) | Application    |
+| Command / query / handler                      | Application    |
+| DTO / response model                           | Application    |
+| FluentValidation validator for a command       | Application    |
+| AutoMapper profile                             | Application    |
+| MediatR pipeline behaviour                     | Application    |
+| `DbContext` and EF Core configuration          | Infrastructure |
+| Repository implementation                      | Infrastructure |
+| External HTTP API client                       | Infrastructure |
+| Email / SMS sender implementation              | Infrastructure |
+| Minimal API endpoint / controller              | Presentation   |
+| Middleware, filters                            | Presentation   |
+| `Program.cs` — DI composition root             | Presentation   |
 
 ---
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Domain entities referencing EF Core types (`[Key]`, `DbSet`) | Critical | Move all EF config to `IEntityTypeConfiguration<T>` in Infrastructure |
-| Application layer referencing `DbContext` directly | Critical | Inject repository interfaces defined in Domain |
-| Business logic in controllers or endpoint handlers | Critical | Move to a command handler or domain method |
-| Domain entities exposed directly in API responses | Suggestion | Map to DTOs in the Application layer before returning |
-| Repository returning `IQueryable<T>` | Suggestion | Materialise in the repository; do not leak EF concerns into Application |
-| Anemic domain model — entities with only public getters/setters and no behaviour | Suggestion | Move business rules into entity methods; guard state transitions |
-| Putting everything in one project for simplicity | Suggestion | Separate projects enforce the dependency rule at compile time |
-| Circular dependencies between layers | Critical | Re-examine which layer owns the interface vs the implementation |
-| Skipping the Application layer and calling repositories directly from endpoints | Suggestion | Always go through a command or query handler — keeps endpoints thin |
+| Pitfall                                                                          | Severity   | Fix                                                                     |
+| -------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| Domain entities referencing EF Core types (`[Key]`, `DbSet`)                     | Critical   | Move all EF config to `IEntityTypeConfiguration<T>` in Infrastructure   |
+| Application layer referencing `DbContext` directly                               | Critical   | Inject repository interfaces defined in Domain                          |
+| Business logic in controllers or endpoint handlers                               | Critical   | Move to a command handler or domain method                              |
+| Domain entities exposed directly in API responses                                | Suggestion | Map to DTOs in the Application layer before returning                   |
+| Repository returning `IQueryable<T>`                                             | Suggestion | Materialise in the repository; do not leak EF concerns into Application |
+| Anemic domain model — entities with only public getters/setters and no behaviour | Suggestion | Move business rules into entity methods; guard state transitions        |
+| Putting everything in one project for simplicity                                 | Suggestion | Separate projects enforce the dependency rule at compile time           |
+| Circular dependencies between layers                                             | Critical   | Re-examine which layer owns the interface vs the implementation         |
+| Skipping the Application layer and calling repositories directly from endpoints  | Suggestion | Always go through a command or query handler — keeps endpoints thin     |
 
 ---
 

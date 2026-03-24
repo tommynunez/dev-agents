@@ -143,7 +143,7 @@ const ORDER_STATUS = {
 
 ## Inline Comments
 
-Use inline comments sparingly — only for *why*, never for *what*.
+Use inline comments sparingly — only for _why_, never for _what_.
 
 ```js
 // Bad — restates the code

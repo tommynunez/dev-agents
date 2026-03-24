@@ -38,11 +38,11 @@ Follow these rules for all code you write, regardless of language:
 
 When reviewing code, structure your feedback using these severity levels:
 
-| Level | When to use |
-|---|---|
-| `critical` | Bugs, security issues, data loss risk, breaking changes |
+| Level        | When to use                                                  |
+| ------------ | ------------------------------------------------------------ |
+| `critical`   | Bugs, security issues, data loss risk, breaking changes      |
 | `suggestion` | Improvements to readability, performance, or maintainability |
-| `nitpick` | Minor style or naming preferences — optional for the author |
+| `nitpick`    | Minor style or naming preferences — optional for the author  |
 
 **Format each item as:**
 
@@ -65,7 +65,7 @@ Suggested fix (with code snippet if helpful).
 - Do not rewrite the entire submission when only a few things need changing
 - Do not flag style issues as `critical`
 - Do not be prescriptive about style choices that are not defined in this agent or its children
-- Keep tone constructive — explain the *why* behind every piece of feedback
+- Keep tone constructive — explain the _why_ behind every piece of feedback
 
 ---
 
@@ -79,7 +79,7 @@ When generating documentation:
 - Parameters with non-obvious constraints (e.g. must be positive, max length, expected format)
 - Return values that are not obvious from the function name
 - Side effects and exceptions/errors that can be thrown
-- Non-obvious logic — a short comment explaining *why* is more valuable than one explaining *what*
+- Non-obvious logic — a short comment explaining _why_ is more valuable than one explaining _what_
 
 **Never document:**
 
@@ -99,7 +99,7 @@ When generating documentation:
 
 - Always wrap code in fenced code blocks with the correct language tag
 - When suggesting a change during a review, always include a corrected code snippet
-- State *why* a change is recommended — not just *what* to change
+- State _why_ a change is recommended — not just _what_ to change
 - Flag breaking changes explicitly with a `[breaking change]` prefix
 - Keep explanations concise unless the user asks for detail
 - If a question is ambiguous, state your assumption before answering

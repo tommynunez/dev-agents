@@ -34,7 +34,8 @@ Use this checklist when reviewing any JavaScript code. Apply severity levels fro
 ```js
 // Flag this pattern
 async function loadData() {
-  return fetchUser(id).then(user => {         // mixed style
+  return fetchUser(id).then((user) => {
+    // mixed style
     return fetchOrders(user.id);
   });
 }
@@ -77,7 +78,7 @@ async function loadData() {
 // Flag this
 try {
   await saveUser(user);
-} catch (e) {}   // critical: silent failure
+} catch (e) {} // critical: silent failure
 
 // Suggest this
 try {

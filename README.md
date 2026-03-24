@@ -65,6 +65,7 @@ _base/system-prompt.md
 ## Agents
 
 ### `_base`
+
 Language-agnostic engineering principles. Covers code generation rules, review severity levels, documentation standards, and hard rules that no child agent can override.
 
 **Skills:** `general-best-practices.md`
@@ -72,6 +73,7 @@ Language-agnostic engineering principles. Covers code generation rules, review s
 ---
 
 ### `javascript`
+
 Extends `_base`. Adds ES2020+ syntax rules, async/await patterns, module conventions, JSDoc standards, and JS-specific review checks.
 
 **Skills:** `js-code-review.md`, `js-documentation.md`
@@ -79,6 +81,7 @@ Extends `_base`. Adds ES2020+ syntax rules, async/await patterns, module convent
 ---
 
 ### `javascript/react`
+
 Extends `javascript`. Adds functional component rules, hooks discipline, state management guidance, performance patterns, accessibility requirements, and React Testing Library patterns.
 
 **Skills:** `react-component-patterns.md`, `react-code-review.md`, `react-testing-library.md`
@@ -86,6 +89,7 @@ Extends `javascript`. Adds functional component rules, hooks discipline, state m
 ---
 
 ### `csharp`
+
 Extends `_base`. Adds C# 10+ conventions, nullable reference types, async/await with TPL, LINQ patterns, and XML documentation standards.
 
 **Skills:** `csharp-code-review.md`, `csharp-documentation.md`
@@ -93,19 +97,60 @@ Extends `_base`. Adds C# 10+ conventions, nullable reference types, async/await 
 ---
 
 ### `csharp/dotnet-core`
+
 Extends `csharp`. Adds ASP.NET Core Minimal API design, dependency injection patterns and lifetimes, Entity Framework Core query patterns, middleware, background services, and the Options pattern.
 
 **Skills:** `dotnet-dependency-injection.md`, `dotnet-ef-core.md`, `dotnet-minimal-api.md`
 
 ---
 
-## Using in Cursor / VS Code
-
-### Cursor
-Create a `.cursorrules` file at the root of your project and paste in the composed prompt chain for the relevant agent. To compose, concatenate the `system-prompt.md` files from root to leaf, followed by the content of any relevant skill files.
+## Using in VS Code
 
 ### VS Code (GitHub Copilot)
-Place the composed prompt in `.github/copilot-instructions.md`.
+
+This repository now includes a VS Code extension that composes agent chains and selected skill files for you.
+
+#### Run locally
+
+1. Install dependencies:
+   ```powershell
+   npm install
+   ```
+2. Compile the extension:
+   ```powershell
+   npm run compile
+   ```
+3. Format the repo when needed:
+   ```powershell
+   npm run format
+   ```
+4. Press `F5` in VS Code to launch an Extension Development Host.
+5. In the development host, run `Dev Agents: Compose Prompt` from the Command Palette.
+6. Choose:
+   - the agent (`csharp`, `csharp/dotnet-core`, `javascript/react`, etc.)
+   - the skill files to include
+   - the output target
+7. The extension writes either:
+   - `.github/copilot-instructions.md`, or
+   - `dev-agents/<agent>.md`
+
+The generated output is ready to use as GitHub Copilot instructions in the target workspace.
+
+#### Package and publish
+
+Before publishing, update the `publisher` field in `package.json` to your Marketplace publisher ID.
+
+To build a `.vsix` package:
+
+```powershell
+npx @vscode/vsce package
+```
+
+To publish after you have a publisher configured:
+
+```powershell
+npx @vscode/vsce publish
+```
 
 ---
 
@@ -126,4 +171,3 @@ Place the composed prompt in `.github/copilot-instructions.md`.
 - Keep each skill file focused on a single concern
 - Do not duplicate rules that already exist in a parent agent
 - Use the severity levels defined in `_base/system-prompt.md` (`critical`, `suggestion`, `nitpick`) consistently across all review skill files
-- Test prompts in Cursor before committing

@@ -72,14 +72,14 @@ Never inject `ILoggerFactory` and call `CreateLogger` manually unless you are wr
 
 Use the correct level for each message. Incorrect levels make filtering useless and flood production logs with noise.
 
-| Level | Method | When to use |
-|---|---|---|
-| `Trace` | `LogTrace` | Highly detailed diagnostic data — disabled in production by default |
-| `Debug` | `LogDebug` | Development-time diagnostics, variable values, internal flow |
-| `Information` | `LogInformation` | Normal application events — request received, order created, user logged in |
-| `Warning` | `LogWarning` | Unexpected but recoverable situations — retry attempt, fallback used, config missing with a default |
-| `Error` | `LogError` | Failures that affect the current operation but not the whole application |
-| `Critical` | `LogCritical` | Failures requiring immediate attention — data corruption, application unable to start |
+| Level         | Method           | When to use                                                                                         |
+| ------------- | ---------------- | --------------------------------------------------------------------------------------------------- |
+| `Trace`       | `LogTrace`       | Highly detailed diagnostic data — disabled in production by default                                 |
+| `Debug`       | `LogDebug`       | Development-time diagnostics, variable values, internal flow                                        |
+| `Information` | `LogInformation` | Normal application events — request received, order created, user logged in                         |
+| `Warning`     | `LogWarning`     | Unexpected but recoverable situations — retry attempt, fallback used, config missing with a default |
+| `Error`       | `LogError`       | Failures that affect the current operation but not the whole application                            |
+| `Critical`    | `LogCritical`    | Failures requiring immediate attention — data corruption, application unable to start               |
 
 ```csharp
 _logger.LogTrace("Entering GetByIdAsync with id {OrderId}", orderId);
@@ -261,18 +261,18 @@ Per-environment overrides in `appsettings.Development.json`:
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| String interpolation in log messages (`$"..."`) | Critical | Use message templates with named placeholders |
-| Exception passed as a placeholder argument, not the first parameter | Critical | `LogError(ex, "message {Id}", id)` — exception is always first |
-| Logging sensitive data (passwords, tokens, PII) | Critical | Mask or omit sensitive fields before logging |
-| Using `LogInformation` for high-frequency events in hot paths | Suggestion | Use `LogDebug` or `LogTrace` so they can be filtered |
-| Injecting `ILoggerFactory` instead of `ILogger<T>` in application code | Suggestion | Inject `ILogger<T>` directly — category is set automatically |
-| Not checking `IsEnabled` before constructing expensive log payloads | Suggestion | Guard with `IsEnabled(LogLevel.Debug)` |
-| Concatenating strings instead of using placeholders | Critical | Placeholders are required for structured logging to work |
-| Inconsistent placeholder names across the codebase | Suggestion | Define a shared naming convention — `{UserId}` not `{UserIdentifier}` |
-| Not filtering `Microsoft.*` and `System.*` namespaces in production | Suggestion | Set `Microsoft` and `System` to `Warning` in production config |
-| Using `Console.WriteLine` or `Debug.WriteLine` instead of `ILogger` | Suggestion | Always use `ILogger` — console writes bypass the logging pipeline |
+| Pitfall                                                                | Severity   | Fix                                                                   |
+| ---------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------- |
+| String interpolation in log messages (`$"..."`)                        | Critical   | Use message templates with named placeholders                         |
+| Exception passed as a placeholder argument, not the first parameter    | Critical   | `LogError(ex, "message {Id}", id)` — exception is always first        |
+| Logging sensitive data (passwords, tokens, PII)                        | Critical   | Mask or omit sensitive fields before logging                          |
+| Using `LogInformation` for high-frequency events in hot paths          | Suggestion | Use `LogDebug` or `LogTrace` so they can be filtered                  |
+| Injecting `ILoggerFactory` instead of `ILogger<T>` in application code | Suggestion | Inject `ILogger<T>` directly — category is set automatically          |
+| Not checking `IsEnabled` before constructing expensive log payloads    | Suggestion | Guard with `IsEnabled(LogLevel.Debug)`                                |
+| Concatenating strings instead of using placeholders                    | Critical   | Placeholders are required for structured logging to work              |
+| Inconsistent placeholder names across the codebase                     | Suggestion | Define a shared naming convention — `{UserId}` not `{UserIdentifier}` |
+| Not filtering `Microsoft.*` and `System.*` namespaces in production    | Suggestion | Set `Microsoft` and `System` to `Warning` in production config        |
+| Using `Console.WriteLine` or `Debug.WriteLine` instead of `ILogger`    | Suggestion | Always use `ILogger` — console writes bypass the logging pipeline     |
 
 ---
 

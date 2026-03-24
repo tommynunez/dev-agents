@@ -32,7 +32,9 @@ Use alongside `js-code-review.md`. All JavaScript checks still apply.
 
 ```jsx
 // Flag as critical
-{items.map((item) => <Item key={Math.random()} {...item} />)}
+{
+  items.map((item) => <Item key={Math.random()} {...item} />);
+}
 ```
 
 ---
@@ -56,8 +58,8 @@ useEffect(() => {
 
 // Flag: stale closure
 useEffect(() => {
-  fetchData(userId);   // userId missing from deps array
-}, []);               // critical: stale closure risk
+  fetchData(userId); // userId missing from deps array
+}, []); // critical: stale closure risk
 ```
 
 ---
@@ -74,7 +76,7 @@ useEffect(() => {
 // Flag as critical
 const [items, setItems] = useState([]);
 const handleAdd = (item) => {
-  items.push(item);      // direct mutation
+  items.push(item); // direct mutation
   setItems(items);
 };
 
@@ -94,7 +96,7 @@ const handleAdd = (item) => setItems((prev) => [...prev, item]);
 ```jsx
 // Flag: spreading unknown props onto DOM elements
 function Input({ label, ...props }) {
-  return <input {...props} />;   // suggestion: may pass non-DOM attributes
+  return <input {...props} />; // suggestion: may pass non-DOM attributes
 }
 ```
 

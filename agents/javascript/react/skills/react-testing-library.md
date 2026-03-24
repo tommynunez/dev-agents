@@ -20,16 +20,16 @@ React Testing Library is built around one principle: **test behaviour, not imple
 
 Use queries in this order of preference. Queries higher on the list are more resilient to implementation changes.
 
-| Priority | Query | Use when |
-|---|---|---|
-| 1 | `getByRole` | Interactive elements and landmarks — the most semantic query |
-| 2 | `getByLabelText` | Form inputs — matches what screen readers announce |
-| 3 | `getByPlaceholderText` | Input fields when no label is present |
-| 4 | `getByText` | Non-interactive elements — buttons, headings, paragraphs |
-| 5 | `getByDisplayValue` | Inputs with a current value |
-| 6 | `getByAltText` | Images |
-| 7 | `getByTitle` | Elements with a title attribute |
-| 8 | `getByTestId` | **Last resort only** — when no semantic query is possible |
+| Priority | Query                  | Use when                                                     |
+| -------- | ---------------------- | ------------------------------------------------------------ |
+| 1        | `getByRole`            | Interactive elements and landmarks — the most semantic query |
+| 2        | `getByLabelText`       | Form inputs — matches what screen readers announce           |
+| 3        | `getByPlaceholderText` | Input fields when no label is present                        |
+| 4        | `getByText`            | Non-interactive elements — buttons, headings, paragraphs     |
+| 5        | `getByDisplayValue`    | Inputs with a current value                                  |
+| 6        | `getByAltText`         | Images                                                       |
+| 7        | `getByTitle`           | Elements with a title attribute                              |
+| 8        | `getByTestId`          | **Last resort only** — when no semantic query is possible    |
 
 Avoid querying by class name, element type (`querySelector('div')`), or internal prop names.
 
@@ -105,9 +105,7 @@ test('shows user list after loading', async () => {
 
 ```jsx
 test('shows an error message when the request fails', async () => {
-  server.use(
-    rest.get('/api/users', (req, res, ctx) => res(ctx.status(500)))
-  );
+  server.use(rest.get('/api/users', (req, res, ctx) => res(ctx.status(500))));
 
   render(<UserList />);
 

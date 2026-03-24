@@ -166,25 +166,25 @@ public class PagedResult<T>
 
 ## Useful Tags Reference
 
-| Tag | Purpose |
-|---|---|
-| `<summary>` | One-line description — always required on public members |
-| `<remarks>` | Extended explanation, caveats, background context |
-| `<param>` | Parameter description — one per parameter |
-| `<typeparam>` | Generic type parameter description |
-| `<returns>` | Describes the return value and its meaning |
-| `<exception>` | Documents a thrown exception and the condition that triggers it |
-| `<example>` | Usage example — wrap code in `<code>` |
-| `<see cref="...">` | Cross-reference to another type or member |
-| `<seealso cref="...">` | Related type or member listed separately |
-| `<inheritdoc />` | Inherit documentation from base class or interface |
-| `<value>` | Describes what a property represents (use instead of `<summary>` on properties) |
+| Tag                    | Purpose                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `<summary>`            | One-line description — always required on public members                        |
+| `<remarks>`            | Extended explanation, caveats, background context                               |
+| `<param>`              | Parameter description — one per parameter                                       |
+| `<typeparam>`          | Generic type parameter description                                              |
+| `<returns>`            | Describes the return value and its meaning                                      |
+| `<exception>`          | Documents a thrown exception and the condition that triggers it                 |
+| `<example>`            | Usage example — wrap code in `<code>`                                           |
+| `<see cref="...">`     | Cross-reference to another type or member                                       |
+| `<seealso cref="...">` | Related type or member listed separately                                        |
+| `<inheritdoc />`       | Inherit documentation from base class or interface                              |
+| `<value>`              | Describes what a property represents (use instead of `<summary>` on properties) |
 
 ---
 
 ## Inline Comments
 
-Same rule as the base agent — comment on *why*, not *what*.
+Same rule as the base agent — comment on _why_, not _what_.
 
 ```csharp
 // Bad

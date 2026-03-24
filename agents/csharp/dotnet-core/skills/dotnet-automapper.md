@@ -278,17 +278,17 @@ public record OrderDto(Guid Id, string Reference, decimal TotalAmount)
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Mapping collections in a loop with `Map<T>` per element | Suggestion | Pass the whole collection to `Map<List<T>>` |
-| Using `ProjectTo` with custom resolvers or `AfterMap` | Critical | `ProjectTo` cannot execute in-memory logic — use `Map` instead |
-| One enormous profile for all mappings in the application | Suggestion | Split into one profile per feature or domain area |
-| Missing `Ignore()` on unmapped destination properties | Suggestion | AutoMapper will throw at startup — explicitly ignore or map every member |
-| Injecting `IMapper` into domain entities or value objects | Critical | Mapping is an application concern — keep it in services and handlers |
-| Using `Mapper.Map` (static API) instead of injected `IMapper` | Critical | Static API is removed in AutoMapper 13+ and breaks testability |
+| Pitfall                                                                   | Severity   | Fix                                                                                    |
+| ------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------- |
+| Mapping collections in a loop with `Map<T>` per element                   | Suggestion | Pass the whole collection to `Map<List<T>>`                                            |
+| Using `ProjectTo` with custom resolvers or `AfterMap`                     | Critical   | `ProjectTo` cannot execute in-memory logic — use `Map` instead                         |
+| One enormous profile for all mappings in the application                  | Suggestion | Split into one profile per feature or domain area                                      |
+| Missing `Ignore()` on unmapped destination properties                     | Suggestion | AutoMapper will throw at startup — explicitly ignore or map every member               |
+| Injecting `IMapper` into domain entities or value objects                 | Critical   | Mapping is an application concern — keep it in services and handlers                   |
+| Using `Mapper.Map` (static API) instead of injected `IMapper`             | Critical   | Static API is removed in AutoMapper 13+ and breaks testability                         |
 | `ReverseMap` used where the reverse mapping needs different configuration | Suggestion | Define both directions explicitly with `ForMember` rather than relying on `ReverseMap` |
-| Calling `AssertConfigurationIsValid` only in tests and not at startup | Suggestion | Enable startup validation to catch mapping errors in all environments |
-| Complex business logic inside a profile | Suggestion | Move logic to a domain service or factory; keep profiles declarative |
+| Calling `AssertConfigurationIsValid` only in tests and not at startup     | Suggestion | Enable startup validation to catch mapping errors in all environments                  |
+| Complex business logic inside a profile                                   | Suggestion | Move logic to a domain service or factory; keep profiles declarative                   |
 
 ---
 

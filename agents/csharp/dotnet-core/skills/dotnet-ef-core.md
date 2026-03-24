@@ -213,14 +213,14 @@ dotnet ef migrations script --idempotent --output migrations.sql
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Synchronous EF methods in async code | Critical | Use `ToListAsync`, `FirstOrDefaultAsync`, etc. |
-| Not passing `CancellationToken` to async EF methods | Suggestion | Add `ct` parameter and pass through |
-| Missing `AsNoTracking` on read-only queries | Suggestion | Add `AsNoTracking()` to all read-only queries |
-| Returning `IQueryable<T>` from repositories | Suggestion | Materialise with `ToListAsync` before returning |
-| N+1 query patterns | Suggestion | Use `Include` or restructure to batch queries |
-| Using `Update()` on partially modified entities (marks all props dirty) | Suggestion | Use tracked entities; only modify what changed |
-| `SaveChangesAsync` called in a loop per entity | Suggestion | Batch changes and call once outside the loop |
-| Running `MigrateAsync()` in production startup | Suggestion | Use idempotent SQL scripts in deployment pipeline |
-| Storing `DbContext` in a field on a Singleton | Critical | Register as Scoped; use `IServiceScopeFactory` in Singletons |
+| Pitfall                                                                 | Severity   | Fix                                                          |
+| ----------------------------------------------------------------------- | ---------- | ------------------------------------------------------------ |
+| Synchronous EF methods in async code                                    | Critical   | Use `ToListAsync`, `FirstOrDefaultAsync`, etc.               |
+| Not passing `CancellationToken` to async EF methods                     | Suggestion | Add `ct` parameter and pass through                          |
+| Missing `AsNoTracking` on read-only queries                             | Suggestion | Add `AsNoTracking()` to all read-only queries                |
+| Returning `IQueryable<T>` from repositories                             | Suggestion | Materialise with `ToListAsync` before returning              |
+| N+1 query patterns                                                      | Suggestion | Use `Include` or restructure to batch queries                |
+| Using `Update()` on partially modified entities (marks all props dirty) | Suggestion | Use tracked entities; only modify what changed               |
+| `SaveChangesAsync` called in a loop per entity                          | Suggestion | Batch changes and call once outside the loop                 |
+| Running `MigrateAsync()` in production startup                          | Suggestion | Use idempotent SQL scripts in deployment pipeline            |
+| Storing `DbContext` in a field on a Singleton                           | Critical   | Register as Scoped; use `IServiceScopeFactory` in Singletons |

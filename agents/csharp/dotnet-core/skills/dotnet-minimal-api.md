@@ -248,12 +248,12 @@ app.MapGet("/files/{filename:regex(^[\\w\\-]+\\.pdf$)}", ...);
 
 ## Common Pitfalls
 
-| Pitfall | Severity | Fix |
-|---|---|---|
-| Using `Results` instead of `TypedResults` | Suggestion | Use `TypedResults` for accurate OpenAPI inference |
-| No validation on request bodies | Suggestion | Add validation filter or validate explicitly |
-| Returning raw exceptions as responses | Critical | Use global exception handler + ProblemDetails |
-| All endpoints defined inline in `Program.cs` | Suggestion | Group in extension methods by feature |
-| Missing `WithName` on endpoints used with `CreatedAtRoute` | Suggestion | Always name endpoints you link to |
-| `CancellationToken` not declared in handler | Suggestion | Declare as last parameter — ASP.NET Core injects it automatically |
-| No `.WithTags()` on endpoint groups | Nitpick | Add tags for organised OpenAPI docs |
+| Pitfall                                                    | Severity   | Fix                                                               |
+| ---------------------------------------------------------- | ---------- | ----------------------------------------------------------------- |
+| Using `Results` instead of `TypedResults`                  | Suggestion | Use `TypedResults` for accurate OpenAPI inference                 |
+| No validation on request bodies                            | Suggestion | Add validation filter or validate explicitly                      |
+| Returning raw exceptions as responses                      | Critical   | Use global exception handler + ProblemDetails                     |
+| All endpoints defined inline in `Program.cs`               | Suggestion | Group in extension methods by feature                             |
+| Missing `WithName` on endpoints used with `CreatedAtRoute` | Suggestion | Always name endpoints you link to                                 |
+| `CancellationToken` not declared in handler                | Suggestion | Declare as last parameter — ASP.NET Core injects it automatically |
+| No `.WithTags()` on endpoint groups                        | Nitpick    | Add tags for organised OpenAPI docs                               |

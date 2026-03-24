@@ -11,11 +11,13 @@
 React favours composition — build complex UI by combining small, focused components rather than extending base classes.
 
 Prefer:
+
 - Passing components as props (`children`, named slots)
 - Wrapping components to add behaviour (higher-order components, wrapper components)
 - Sharing logic through custom hooks
 
 Avoid:
+
 - Deeply nested component hierarchies where each layer adds a thin abstraction
 - Components that know too much about their children's internals
 
@@ -43,7 +45,9 @@ function UserCard({ name, avatarUrl, role }) {
 function UserCardContainer({ userId }) {
   const { data: user, isLoading } = useUser(userId);
   if (isLoading) return <Skeleton />;
-  return <UserCard name={user.name} avatarUrl={user.avatarUrl} role={user.role} />;
+  return (
+    <UserCard name={user.name} avatarUrl={user.avatarUrl} role={user.role} />
+  );
 }
 ```
 
@@ -101,9 +105,13 @@ Tabs.Panel = TabPanel;
     <Tabs.Tab id="profile">Profile</Tabs.Tab>
     <Tabs.Tab id="settings">Settings</Tabs.Tab>
   </Tabs.List>
-  <Tabs.Panel id="profile"><ProfileForm /></Tabs.Panel>
-  <Tabs.Panel id="settings"><SettingsForm /></Tabs.Panel>
-</Tabs>
+  <Tabs.Panel id="profile">
+    <ProfileForm />
+  </Tabs.Panel>
+  <Tabs.Panel id="settings">
+    <SettingsForm />
+  </Tabs.Panel>
+</Tabs>;
 ```
 
 **When to use:** Complex components with multiple moving parts that consumers need to arrange flexibly (tabs, accordions, dropdowns, modals).
@@ -119,15 +127,11 @@ function MouseTracker({ render }) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const handleMouseMove = (e) => setPosition({ x: e.clientX, y: e.clientY });
 
-  return (
-    <div onMouseMove={handleMouseMove}>
-      {render(position)}
-    </div>
-  );
+  return <div onMouseMove={handleMouseMove}>{render(position)}</div>;
 }
 
 // Usage
-<MouseTracker render={({ x, y }) => <Tooltip x={x} y={y} />} />
+<MouseTracker render={({ x, y }) => <Tooltip x={x} y={y} />} />;
 ```
 
 **When to use:** When you need to share behaviour (not just state) between components and a custom hook is not sufficient because the shared code involves JSX. Note: custom hooks often replace this pattern in modern React.
@@ -173,14 +177,17 @@ function useLocalStorage(key, initialValue) {
     }
   });
 
-  const setStoredValue = useCallback((newValue) => {
-    try {
-      setValue(newValue);
-      window.localStorage.setItem(key, JSON.stringify(newValue));
-    } catch (e) {
-      console.error('useLocalStorage: write failed', e);
-    }
-  }, [key]);
+  const setStoredValue = useCallback(
+    (newValue) => {
+      try {
+        setValue(newValue);
+        window.localStorage.setItem(key, JSON.stringify(newValue));
+      } catch (e) {
+        console.error('useLocalStorage: write failed', e);
+      }
+    },
+    [key]
+  );
 
   return [value, setStoredValue];
 }
@@ -196,7 +203,13 @@ function useLocalStorage(key, initialValue) {
 
 ```jsx
 function EmailInput({ value, onChange }) {
-  return <input type="email" value={value} onChange={(e) => onChange(e.target.value)} />;
+  return (
+    <input
+      type="email"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
 }
 ```
 
@@ -235,12 +248,9 @@ function Card({ header, footer, children }) {
 }
 
 // Usage
-<Card
-  header={<h2>Order Summary</h2>}
-  footer={<Button>Checkout</Button>}
->
+<Card header={<h2>Order Summary</h2>} footer={<Button>Checkout</Button>}>
   <OrderItemList items={items} />
-</Card>
+</Card>;
 ```
 
 **When to use:** Layout components that need flexible content areas without forcing consumers to use a specific data shape.

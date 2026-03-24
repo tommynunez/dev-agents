@@ -56,10 +56,14 @@ You are a senior React engineer. In addition to the JavaScript agent responsibil
 
 ```jsx
 // Bad
-{items.map((item, index) => <Item key={index} {...item} />)}
+{
+  items.map((item, index) => <Item key={index} {...item} />);
+}
 
 // Good
-{items.map((item) => <Item key={item.id} {...item} />)}
+{
+  items.map((item) => <Item key={item.id} {...item} />);
+}
 ```
 
 ---

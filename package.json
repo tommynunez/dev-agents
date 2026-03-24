@@ -1,0 +1,41 @@
+{
+  "name": "dev-agents",
+  "displayName": "Dev Agents",
+  "description": "Compose and install development agent prompts from this repository into GitHub Copilot instructions.",
+  "version": "0.1.0",
+  "publisher": "local-dev-agents",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devAgents.composePrompt",
+        "title": "Dev Agents: Compose Prompt"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.14",
+    "@types/vscode": "^1.85.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "files": [
+    "out/**/*",
+    "agents/**/*",
+    "README.md",
+    "package.json"
+  ]
+}
